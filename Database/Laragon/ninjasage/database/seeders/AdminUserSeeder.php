@@ -17,7 +17,7 @@ class AdminUserSeeder extends Seeder
             [
                 'name' => 'Admin',
                 'username' => 'admin',
-                'password' => 'admin', // Model casts to hashed
+                'password' => env('ADMIN_PASSWORD') ?: throw new \RuntimeException('ADMIN_PASSWORD is required'),
                 'account_type' => \App\Models\User::TYPE_ADMIN,
                 'email_verified_at' => now(),
             ]
